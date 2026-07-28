@@ -1,18 +1,19 @@
 <div align="center">
   
-  # 🐾 MaskotIA - Ecosistema Operativo de Salud Animal
+  # 🐾 MaskotIA - El Ecosistema Operativo de Salud Animal
   
-  **El primer sistema operativo veterinario impulsado por IA con seguridad clínica determinista.**
+  **Infraestructura Fullstack B2B2C para Clínicas, Tutores y Servicios Veterinarios impulsada por IA Determinista.**
 
-  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
+  [![Next.js](https://img.shields.io/badge/Next.js-16.2.4-black?logo=next.js)](https://nextjs.org/)
+  [![React](https://img.shields.io/badge/React-19.2.4-blue?logo=react)](https://react.dev/)
   [![Supabase](https://img.shields.io/badge/Supabase-RLS_Secured-green?logo=supabase)](https://supabase.com/)
   [![Llama 3.3](https://img.shields.io/badge/AI-Llama_3.3_via_Groq-orange)](#)
-  [![Stripe](https://img.shields.io/badge/Payments-Stripe_Connect-indigo?logo=stripe)](https://stripe.com/)
+  [![Stripe Connect](https://img.shields.io/badge/Payments-Stripe_Connect-indigo?logo=stripe)](https://stripe.com/)
+  [![Facturapi](https://img.shields.io/badge/Billing-Facturapi_CFDI-yellow)](#)
 
   <br />
 
-  [🌐 Visitar Aplicación Web](https://app.maskotia.com) • [🏢 Portal Comercial](https://maskotia.com)
+  [🌐 Visitar MaskotIA Oficial](https://maskotia.com)
 
   🌐 *Read this in [English](README-en.md)*
 
@@ -20,64 +21,91 @@
 
 ---
 
-## 🚀 La Visión: Más allá de un Software de Gestión
-
-**MaskotIA** no es un CRM tradicional; es una infraestructura integral diseñada para resolver la ineficiencia operativa en clínicas veterinarias y la desconexión total con los tutores de mascotas. 
-
-El modelo de negocio opera bajo un principio de adopción acelerada (**Estrategia Freemium B2B2C**). El costo de entrada para el veterinario independiente es cero, permitiéndonos escalar horizontalmente y construir, de forma orgánica, la base de datos de historiales clínicos y epidemiológicos animales más extensa de la región.
-
----
-
-## ⚡ El Flujo Clínico (Features Core)
-
-Nuestra arquitectura está diseñada para reducir el tiempo de fricción administrativa del veterinario de 15 minutos por consulta a menos de 60 segundos.
-
-### 🎙️ 1. VetVoice: Dictado Clínico Privado
-El veterinario elimina el teclado de la ecuación. Mediante la **API Web Speech nativa**, dicta los hallazgos mientras examina al paciente. El procesamiento de audio ocurre **estrictamente en el cliente (local)**, garantizando que ninguna grabación privada viaje a servidores externos.
-
-### 📝 2. Estructuración SOAP Inteligente
-El motor de inferencia (Llama 3.3 orquestado vía Groq para latencia <500ms) ingiere el texto crudo y lo formatea instantáneamente bajo el estándar médico universal **SOAP** (Subjetivo, Objetivo, Análisis, Plan). El sistema inyecta automáticamente variables del paciente (peso, raza, historial) en el *System Prompt* para neutralizar alucinaciones.
-
-### 🛡️ 3. El Guardián Determinista: Seguridad Innegociable
-La inteligencia artificial *no* tiene la autoridad final. Antes de emitir una prescripción, el output pasa por un motor de reglas **determinista (Hardcoded)** que audita la receta en tiempo real:
-- **Cálculo de toxicidad por peso:** (Evitando errores fatales de tipeo, ej. "15kg" vs "1.5kg").
-- **Interacciones medicamentosas y alergias cruzadas.**
-- **Alertas genéticas:** (ej. Toxicidad en mutación MDR1).
-
-> **Auditoría Legal:** Si el Guardián detecta un riesgo, la interfaz bloquea la emisión. El veterinario está obligado a confirmar explícitamente el riesgo y firmar una justificación inmutable en la base de datos para poder proceder.
-
-### 🔐 4. Recetas Criptográficas y Flujo Asíncrono
-Se genera un PDF de la prescripción que incluye un **Código QR Criptográfico** (firmado con HMAC-SHA256), permitiendo a farmacias auditar que la receta no ha sido alterada. En el instante de la firma, el tutor de la mascota recibe un email y una **Notificación Push (PWA)** indicando que su plan de tratamiento está listo.
+## 📑 Índice de Arquitectura
+1. [La Visión del Ecosistema](#-la-visión-del-ecosistema)
+2. [Gestión Clínica Avanzada (B2B Core)](#-gestión-clínica-avanzada-b2b-core)
+3. [El Ecosistema del Tutor (B2C)](#-el-ecosistema-del-tutor-b2c)
+4. [Marketplace, Cuidadores y Adopciones](#-marketplace-cuidadores-y-adopciones)
+5. [Modelo de Negocio (El Candado Freemium)](#-modelo-de-negocio-el-candado-freemium)
+6. [Stack Tecnológico y Seguridad](#-stack-tecnológico-y-seguridad)
 
 ---
 
-## 🏗️ Arquitectura de Sistemas y Stack Tecnológico
+## 🚀 La Visión del Ecosistema
 
-La plataforma opera sobre una infraestructura *Serverless* diseñada para alta disponibilidad y protección de datos sensibles.
+MaskotIA trasciende el software de gestión tradicional. Es un entorno de tres puntas:
+- **Para Clínicas (B2B):** Automatización extrema con IA, facturación electrónica y gestión multi-sede.
+- **Para Tutores (B2C):** Un historial médico gamificado, interactivo y portátil.
+- **Para Terceros (P2P):** Marketplace para vendedores, paseadores y adopciones con retención financiera (Escrow).
 
-- **Frontend & App Core:** Construido sobre **Next.js 16 (App Router)** y **React 19**, utilizando **Tailwind CSS 4** para entregar una PWA (*Progressive Web App*) de rendimiento nativo.
-- **Backend & Autenticación:** **Supabase (PostgreSQL)**. La seguridad de los historiales médicos recae en una implementación agresiva de **Row Level Security (RLS)**; un usuario solo puede acceder a la data criptográficamente vinculada a su token.
-- **Transacciones Atómicas:** Se utilizan funciones RPC (*Remote Procedure Calls*) para asegurar que la generación del historial y la receta ocurran en una sola operación infalible de base de datos.
-- **Flujo de Capital:** Integración profunda con **Stripe Connect Destination Charges** para enrutar los pagos directamente a las cuentas bancarias de las clínicas sin retenciones intermedias.
+Diseñado bajo la estrategia **Freemium B2B2C**, el software se distribuye gratuitamente a veterinarios independientes, adquiriendo automáticamente a miles de dueños de mascotas a un Costo de Adquisición (CAC) de $0.
 
 ---
 
-## 🐎 Estrategia de Expansión ("El Caballo de Troya")
+## 🏥 Gestión Clínica Avanzada (B2B Core)
 
-MaskotIA está diseñado estructuralmente como un motor de adquisición masiva de usuarios:
+El núcleo B2B automatiza la operación diaria reduciendo la carga administrativa a cero.
 
-1. **Adquisición B2B Fricción Cero:** El nivel *Vet Solo* es gratuito permanentemente.
-2. **Conversión B2C Automática:** Cada nuevo paciente registrado por una clínica integra a un dueño de mascota a nuestro ecosistema B2C, creando una base de usuarios pre-verificados a un Costo de Adquisición de Cliente (CAC) de $0.
-3. **Escalabilidad de Ingresos:** Monetización mediante suscripciones Pro para clínicas (gestión multi-sede, inventarios avanzados), procesamiento transaccional (pagos P2P en el ecosistema) y analítica epidemiológica anónima para la industria B2B.
+*   **VetVoice y SOAP Inteligente:** El veterinario dicta la consulta mediante *Web Speech API* (procesamiento local sin comprometer privacidad). La IA (Llama 3.3 vía Groq) estructura el texto crudo bajo el formato médico universal SOAP.
+*   **Seguridad Clínica Determinista (El Guardián):** Antes de guardar, un motor de reglas (hardcoded) evalúa la dosis extraída, raza (ej. alerta de Ivermectina en mutación MDR1), especie y estado reproductivo. Los riesgos detectados bloquean la UI y exigen una firma de auditoría inmutable (`clinical_overrides`).
+*   **Gestión Multi-Sede y Equipo:** Las cuentas `clinic_admin` pueden crear sucursales (`child_orgs`), unificar inventarios y asignar permisos granulares (`vet`, `assistant`) protegidos por validaciones RLS.
+*   **Inventario Inteligente y Re-abastecimiento:** Control de caducidad con *Cron jobs* automatizados que envían alertas Push a 30, 15, 7 y 1 días del vencimiento. Incluye cotización B2B directa con laboratorios.
+*   **Compliance Fiscal (Facturación Automatizada):** Integración nativa con **Facturapi** (México) para emitir facturas CFDI 4.0 al instante (SAT 85121600). Fallback automático a Alegra/Siigo para Colombia.
+
+---
+
+## 📱 El Ecosistema del Tutor (B2C)
+
+La experiencia del dueño de la mascota está optimizada para la retención y el cuidado preventivo.
+
+*   **Línea de Tiempo Médica y Health Score:** El historial clínico se traduce a un *Timeline* visual (Consultas 🩺, Vacunas 💉). Un widget propietario calcula un índice de salud gamificado (`health_score`).
+*   **Triage Clínico Asistido por IA:** En caso de emergencia, el tutor ingresa síntomas y el LLM evalúa el contexto de la mascota, devolviendo uno de cuatro niveles de urgencia y sugiriendo el agendamiento de una videoconsulta.
+*   **PetVoice (Diario Animado):** Usando Llama-3.1-8b, el sistema genera mensajes empáticos en primera persona desde la perspectiva de la mascota (ej. *"No olvides mi vacuna, quiero seguir fuerte"*), utilizando refuerzo psicológico positivo para asegurar el cumplimiento médico.
+*   **Recetas Criptográficas Inmutables:** Los PDFs de las recetas incluyen un código QR firmado con HMAC-SHA256, entregados asíncronamente vía Email y Notificaciones Push (Service Worker PWA).
+*   **Motor de Prevención Cron:** Tareas automatizadas evalúan a diario los esquemas de vacunación. Disparan notificaciones push 8 días antes del vencimiento o basadas en etapas de vida (ej. protocolos de cachorro).
+*   **Conector MCP (Model Context Protocol):** Integración directa con ChatGPT Plus y Claude para que los tutores consulten el estado de salud de sus mascotas directamente desde sus asistentes conversacionales favoritos.
+
+---
+
+## 🛒 Marketplace, Cuidadores y Adopciones
+
+Una economía interna P2P operando con las más altas exigencias financieras.
+
+*   **Marketplace Dinámico (Stripe Connect):** Permite a múltiples clínicas y vendedores listar productos. El carrito unificado procesa el pago separando instantáneamente los fondos (Platform charges) y disparando los webhooks para asentar las órdenes B2C.
+*   **Cuidadores P2P con Retención Escrow:** Los tutores pueden reservar paseadores. Para proteger al usuario, el pago utiliza captura manual de Stripe (`capture_method: 'manual'`). MaskotIA retiene la comisión (15%) y libera el pago al cuidador solo cuando el servicio es marcado como completado.
+*   **Adopciones Tinder-Style:** Interfaz fluida basada en *swipes*. El algoritmo cruza datos de comportamiento del animal (energía, convivencia) con el perfil del usuario para generar un `matchScore`. 
+*   **Monetización de Visibilidad:** Las clínicas pueden pagar $5 USD (vía Stripe webhooks) para destacar a una mascota en adopción durante 7 días en la cima del *feed*.
+
+---
+
+## 💼 Modelo de Negocio (El Candado Freemium)
+
+La arquitectura respeta el patrón `<LockedFeature>` para escalar la monetización orgánicamente mostrando las funciones opacadas en planes inferiores.
+
+*   **Vet Solo ($0 / Gratis Permanente):** Adquisición masiva. Uso infinito de historiales, citas y 30 dictados SOAP mensuales.
+*   **Clinic Pro ($29/mes):** Dictado IA ilimitado, subida de laboratorios, código QR de autenticidad en recetas, telemedicina y recordatorios push automatizados.
+*   **Clinic Premium ($59-$149/mes):** Facturación electrónica automatizada (CFDI), IA conversacional para WhatsApp de la clínica, mapas de calor epidemiológicos (SaaS Data) y marca blanca (White-label).
+
+---
+
+## 🔐 Stack Tecnológico y Seguridad
+
+El ecosistema corre sobre una topología *Serverless* diseñada para concurrencia masiva y privacidad estricta.
+
+*   **Core Fullstack:** App Router de Next.js 16.2, React 19.2.4 y Tailwind CSS 4.0.
+*   **Base de Datos & Auth:** Supabase (PostgreSQL). Implementación férrea de **Row Level Security (RLS)**. El acceso cruzado solo se permite a través de *Remote Procedure Calls* (RPC) para transacciones médicas atómicas.
+*   **Seguridad y Accesos Privilegiados:** Middlewares con `x-internal-secret` para endpoints Server-to-Server, Autenticación TOTP (MFA) obligatoria, y roles definidos con bypass estricto mediante Service-Role de Supabase solo en entornos seguros.
+*   **AI & Inferencia:** Groq-sdk integrado con modelos Llama 3.3 (70B) para procesamiento ultrarrápido y análisis multimodal (OCR) en exámenes de laboratorio.
+*   **Observabilidad:** Integración profunda con Sentry para rastreo de errores en tiempo real y Leaflet/React-Simple-Maps para la visualización epidemiológica.
 
 ---
 
 ## 👤 Arquitectura y Liderazgo
 
-**MaskotIA** es un proyecto diseñado, desarrollado y dirigido comercialmente de forma integral (End-to-End) por:
+**MaskotIA** es un proyecto diseñado, desarrollado, comercializado y desplegado *End-to-End* por:
 
 **Alejandro Gutiérrez**  
-*Software Architect | Solo Founder*  
-Especializado en el diseño de infraestructuras escalables y protocolos de seguridad.
+*Software Architect | Solo Founder | Creador del protocolo PoHI*  
+Especializado en la construcción de ecosistemas masivos, modelos de negocio asimétricos y lógica determinista en IA.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/tu-perfil-aqui/)
